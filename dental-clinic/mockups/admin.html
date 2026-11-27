@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Dashboard | DentaDerm</title>
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="admin">
+  <aside>
+    <div class="logo" style="color:#fff;margin-bottom:24px">Denta<span>Derm</span></div>
+    <a href="#" class="active">📅 Today</a>
+    <a href="#">👥 Patients</a>
+    <a href="#">🦷 Treatments</a>
+    <a href="#">🖼️ Imaging (OPG/CBCT/CT)</a>
+    <a href="#">💳 Payments</a>
+    <a href="#">🏦 Cash deposits</a>
+    <a href="#">🤝 Consultant payouts</a>
+    <a href="#">🔔 Reminders &amp; wishes</a>
+    <a href="#">⭐ Feedback</a>
+    <a href="#">⚙️ Settings</a>
+  </aside>
+  <main>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <div><h2 style="margin:0">Good morning, Doctor</h2><span class="muted">Friday, 27 Nov 2026 · Front desk view</span></div>
+      <div style="display:flex;gap:10px"><input placeholder="🔍 Search patient by name or phone" style="width:280px"><a class="btn btn-primary" href="#">+ New appointment</a></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>18</b><span>Appointments today</span></div>
+      <div class="kpi"><b>₹ 64,500</b><span>Collected today</span></div>
+      <div class="kpi"><b>₹ 12,000</b><span>Cash in hand (not deposited)</span></div>
+      <div class="kpi"><b>₹ 38,400</b><span>Consultant payouts due</span></div>
+      <div class="kpi"><b>4.9 ★</b><span>Avg feedback (30 days)</span></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Today's schedule</h3>
+        <table>
+          <tr><th>Time</th><th>Patient</th><th>Treatment</th><th>Doctor</th><th>Status</th><th>Bill</th></tr>
+          <tr><td>10:00</td><td>Priya Sharma</td><td>Wisdom tooth (48) + CBCT</td><td>Dr. Owner</td><td><span class="status s-done">Completed</span></td><td>₹ 9,500 ✓</td></tr>
+          <tr><td>10:30</td><td>Rahul Mehta</td><td>Implant stage 2</td><td>Dr. Owner</td><td><span class="status s-done">Completed</span></td><td>₹ 15,000 ✓</td></tr>
+          <tr><td>11:30</td><td>Ananya Iyer</td><td>Acne scar – session 3</td><td>Dr. D (Derma)</td><td><span class="status s-checked">Checked in</span></td><td>₹ 3,500</td></tr>
+          <tr><td>12:00</td><td>Mohammed Ali</td><td>Aligner review</td><td>Dr. A (Ortho)</td><td><span class="status s-booked">Booked</span></td><td>—</td></tr>
+          <tr><td>16:00</td><td>Lakshmi N.</td><td>OPG (referral: Dr. Rao)</td><td>Imaging</td><td><span class="status s-booked">Booked</span></td><td>—</td></tr>
+          <tr><td>16:30</td><td>Arjun Patel</td><td>RCT 36 – visit 2</td><td>Dr. B (Endo)</td><td><span class="status s-pending">Payment pending</span></td><td>₹ 2,000 due</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h3>Collect payment · Arjun Patel</h3>
+          <p class="muted" style="margin-top:0">Bill ₹ 6,500 · Paid ₹ 4,500 · <b>Balance ₹ 2,000</b></p>
+          <table>
+            <tr><th>Mode</th><th>Amount</th><th>Status</th></tr>
+            <tr><td>UPI (Razorpay)</td><td>₹ 3,000</td><td><span class="status s-done">Captured</span></td></tr>
+            <tr><td>Cash</td><td>₹ 1,500</td><td><span class="status s-done">Received</span></td></tr>
+          </table>
+          <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+            <select><option>UPI / QR</option><option>Card</option><option>Cash</option><option>Netbanking</option><option>EMI</option></select>
+            <input value="2000">
+          </div>
+          <p style="margin-top:12px"><a class="btn btn-gold" href="#">Collect ₹ 2,000</a></p>
+          <p class="muted" style="font-size:.82rem">Auto-routing: 40% (₹ 800) → Dr. B's linked account via Razorpay Route.</p>
+        </div>
+        <div class="panel">
+          <h3>Automations today</h3>
+          <table>
+            <tr><td>🔔 Reminders (24h / 2h)</td><td>22 sent</td></tr>
+            <tr><td>🔁 Follow-ups due</td><td>6 sent</td></tr>
+            <tr><td>🎂 Birthday wishes</td><td>3 sent</td></tr>
+            <tr><td>🪔 Festival: —</td><td>Next: Christmas, 25 Dec</td></tr>
+            <tr><td>⭐ Feedback requests</td><td>9 sent · 5 replied</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Cash deposit</h3>
+      <p class="muted" style="margin-top:0">Select today's cash receipts, enter bank slip — the system marks them deposited and tracks variance.</p>
+      <table>
+        <tr><th></th><th>Receipt</th><th>Patient</th><th>Amount</th><th>Received by</th></tr>
+        <tr><td><input type="checkbox" checked style="width:auto"></td><td>#1042</td><td>Arjun Patel</td><td>₹ 1,500</td><td>Reception – Meena</td></tr>
+        <tr><td><input type="checkbox" checked style="width:auto"></td><td>#1038</td><td>Kavya R.</td><td>₹ 6,000</td><td>Reception – Meena</td></tr>
+        <tr><td><input type="checkbox" checked style="width:auto"></td><td>#1031</td><td>S. Banerjee</td><td>₹ 4,500</td><td>Reception – Ravi</td></tr>
+      </table>
+      <p style="margin-top:12px"><a class="btn btn-primary" href="#">Record deposit · ₹ 12,000 → HDFC Bank</a></p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

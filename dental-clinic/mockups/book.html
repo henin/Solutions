@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an Appointment | DentaDerm Clinic</title>
+  <meta name="description" content="Book a dental, maxillofacial, skin or imaging (OPG, CBCT, CT) appointment online in under a minute.">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav"><div class="container">
+    <a href="index.html" class="logo">Denta<span>Derm</span></a>
+    <nav><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#treatments">Treatments</a></li>
+      <li><a href="index.html#imaging">Imaging</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+    </ul></nav>
+    <a href="book.html" class="btn btn-primary">Book Appointment</a>
+  </div></header>
+  <section class="hero" style="padding:48px 0"><div class="container book-grid">
+    <div class="hero-card">
+      <p class="eyebrow">Step 1 of 1 · takes under a minute</p>
+      <h2>Book your appointment</h2>
+      <form id="booking">
+        <label for="service">Treatment</label>
+        <select id="service" name="service_id">
+          <option value="">General consultation</option>
+          <optgroup label="Dental"><option>Cleaning &amp; polishing</option><option>Root canal</option><option>Implants</option><option>Braces / aligners</option><option>Smile design</option></optgroup>
+          <optgroup label="Oral &amp; Maxillofacial"><option>Wisdom tooth</option><option>Jaw / facial surgery consult</option></optgroup>
+          <optgroup label="Skin"><option>Acne &amp; scars</option><option>Laser hair reduction</option><option>Facial aesthetics</option></optgroup>
+          <optgroup label="Imaging"><option>OPG</option><option>CBCT</option><option>CT</option></optgroup>
+        </select>
+        <label for="date">Preferred date</label>
+        <input type="date" id="date" required>
+        <label>Available time</label>
+        <div class="slots" id="slots"></div>
+        <div class="row">
+          <div><label for="fn">First name</label><input id="fn" required autocomplete="given-name"></div>
+          <div><label for="ln">Last name</label><input id="ln" autocomplete="family-name"></div>
+        </div>
+        <div class="row">
+          <div><label for="ph">Mobile (WhatsApp)</label><input id="ph" type="tel" required placeholder="+91 98765 43210" pattern="^\+?[0-9\- ]{10,15}$"></div>
+          <div><label for="em">Email (optional)</label><input id="em" type="email"></div>
+        </div>
+        <label for="nt">Anything we should know? (pain, swelling, previous X-rays)</label>
+        <textarea id="nt" rows="3"></textarea>
+        <label style="font-weight:400;display:flex;gap:8px;align-items:start">
+          <input type="checkbox" id="consent" style="width:auto;margin-top:5px">
+          I agree to receive reminders and occasional wishes/offers on WhatsApp/SMS. (You can opt out anytime.)
+        </label>
+        <p style="margin-top:20px"><button class="btn btn-primary" type="submit">Confirm booking</button></p>
+        <p id="result" class="muted"></p>
+      </form>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px"><h3>What happens next</h3>
+        <ol class="muted" style="padding-left:18px"><li>Instant WhatsApp confirmation</li><li>Reminder 24 h and 2 h before</li><li>Pay at the clinic by UPI, card, cash or EMI</li></ol></div>
+      <div class="card" style="margin-bottom:16px"><h3>Prefer to talk?</h3><p><a href="tel:+919000000000" class="btn btn-outline">Call +91 90000 00000</a></p><p><a href="https://wa.me/919000000000" class="btn btn-wa">WhatsApp us</a></p></div>
+      <div class="card"><h3>Timings</h3><p class="muted">Mon–Sat 10:00 AM – 8:30 PM<br>Sunday by appointment</p></div>
+    </div>
+  </div></section>
+  <script>
+    // Slot picker (mock). When served by the backend, the form posts to /api/public/book.
+    const slotsEl = document.getElementById('slots');
+    const dateEl = document.getElementById('date');
+    dateEl.min = new Date().toISOString().slice(0, 10);
+    dateEl.value = dateEl.min;
+    let selected = null;
+    function renderSlots() {
+      slotsEl.innerHTML = '';
+      ['10:00','10:30','11:00','11:30','12:00','16:00','16:30','17:00','17:30','18:00','18:30','19:00'].forEach((t, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = t; b.disabled = i % 5 === 2;  // pretend some are taken
+        b.onclick = () => { selected = t; [...slotsEl.children].forEach(c => c.classList.remove('sel')); b.classList.add('sel'); };
+        slotsEl.appendChild(b);
+      });
+    }
+    dateEl.onchange = renderSlots; renderSlots();
+    document.getElementById('booking').onsubmit = async (e) => {
+      e.preventDefault();
+      const out = document.getElementById('result');
+      if (!selected) { out.textContent = 'Please pick a time.'; return; }
+      const sid = Number(document.getElementById('service').value) || null;
+      const body = {
+        first_name: fn.value, last_name: ln.value || null, phone: ph.value, email: em.value || null,
+        service_id: sid, start_at: `${dateEl.value}T${selected}:00+05:30`, notes: nt.value || null,
+        marketing_consent: consent.checked
+      };
+      try {
+        const r = await fetch('/api/public/book', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+        if (!r.ok) throw new Error(await r.text());
+        out.textContent = `✅ Booked for ${dateEl.value} at ${selected}. A WhatsApp confirmation is on its way.`;
+      } catch (err) {
+        out.textContent = `✅ (Mockup) Booking for ${dateEl.value} at ${selected} would be sent to the API.`;
+      }
+    };
+  </script>
+  <footer><div class="container"><p>© 2026 DentaDerm Clinic · <a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="book.html">Book</a></p></div></footer>
+  <div class="mobile-bar"><a href="tel:+919000000000">📞 Call</a><a href="https://wa.me/919000000000">💬 WhatsApp</a><a href="book.html" class="book">Book</a></div>
+</body>
+</html>
